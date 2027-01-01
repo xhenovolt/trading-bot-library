@@ -13,7 +13,7 @@ test("missing details are found", () => {
   assert.deepEqual(missingForLaunch(ready), []);
   assert.deepEqual(missingForLaunch({ ...ready, referralUrl: null }), ["referralUrl"]);
   assert.deepEqual(missingForLaunch({ ...ready, earnsCommission: false, referralUrl: null }), []);
-  assert.deepEqual(missingForLaunch({ ...ready, operator: null, name: "Bot Library" }), ["name", "operator"]);
+  assert.deepEqual(missingForLaunch({ ...ready, operator: null, name: null }), ["name", "operator"]);
 });
 
 test("the site address does not use Deriv's name, as its partner rules require", () => {

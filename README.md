@@ -1,4 +1,4 @@
-# Trading bot library
+# Demo First Bots
 
 A Next.js 16 site that explains trading bots for Deriv Bot and offers them as XML downloads. It has no login,
 no database, and never handles visitors' Deriv tokens.

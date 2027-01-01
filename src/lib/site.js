@@ -1,7 +1,7 @@
 // Everything that is still to be decided about the site lives here.
 // Leave a value as null until it is real: pages say "to be confirmed" instead.
 export const site = {
-  name: "Bot Library", // placeholder name
+  name: "Demo First Bots",
   url: null, // e.g. "https://example.com"
   operator: null, // the person or company that runs the site
   contactEmail: null,
