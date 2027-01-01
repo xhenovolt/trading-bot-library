@@ -5,7 +5,8 @@ export const site = {
   url: null, // e.g. "https://example.com"
   operator: null, // the person or company that runs the site
   contactEmail: null,
-  earnsCommission: null, // true or false once decided
+  earnsCommission: true,
+  referralUrl: null, // your own link from Deriv, once it has approved you as a partner
   launched: false, // false keeps search engines away
 };
 

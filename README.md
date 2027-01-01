@@ -39,9 +39,10 @@ Changing the rules means editing `scripts/build-bots.mjs`, not the XML, and test
 
 ## Before launch
 
-- [ ] Fill in `src/lib/site.js`, then set `launched: true` (until then search engines are told not to index)
+- [ ] Apply to Deriv's partner programme, then put your own link in `referralUrl`
+- [ ] Fill in the rest of `src/lib/site.js`, then set `launched: true` (until then search engines are told not to index). `npm test` fails if anything is missing
 - [ ] Test each bot on a demo account and publish its results
-- [ ] Confirm Deriv's current rules, below, if the site will earn referral commission
+- [ ] Confirm Deriv's current rules, below
 - [ ] Ask the regulator whether a licence is needed where the site operates
 
 ## Deriv's rules for partners
@@ -52,7 +53,8 @@ Taken from search summaries on 1 January 2027, not from the full pages. Read the
 [guidebook](https://docs.deriv.com/tnc/business-partners-guide-english.pdf).
 
 - Keep "Deriv" out of the domain and social media names, and do not copy its colours or name.
-- Show a risk warning in the header or footer. The guidebook has the exact wording to use.
+- Show a risk warning in the header or footer. Our footer uses part of the
+  guidebook's text. Deriv's own pages word it differently, so confirm the full current text with them.
 - Say clearly that you are a Deriv affiliate. Where the Deriv logo is used, put "Powered by" before it.
 - Never promise guaranteed income or easy money.
 - Do not mention Deriv's licences or regulators, or copy blocks of text from its site.

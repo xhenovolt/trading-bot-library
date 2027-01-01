@@ -31,11 +31,17 @@ export default function RootLayout({ children }) {
         <footer className="footer">
           <div className="wrap">
             <p>
-              <strong>You can lose all the money you trade with.</strong> Bots do not change that. Never trade
-              with borrowed money or money you need. This is not investment advice, and trading is not suitable for
+              <strong>You can lose all the money you trade with.</strong> Bots do not change that. This is not investment advice, and trading is not suitable for
               everyone.
             </p>
-            <p>{site.name} is independent. It is not run or endorsed by Deriv.</p>
+            <p>
+              Deriv offers complex products, including options and CFDs, which carry significant risks. Trade only with
+              money you can afford to lose.
+            </p>
+            <p>
+              {site.name} is not run by Deriv.
+              {site.earnsCommission && " We may earn a commission from Deriv if you open an account through our referral link."}
+            </p>
             <ul className="footer-links">
               <li><Link href="/risk">Risk warning</Link></li>
               <li><Link href="/privacy">Privacy</Link></li>

@@ -19,7 +19,8 @@ export default function About() {
       <h2>How the site earns money</h2>
       <p>
         {site.earnsCommission === null && "To be confirmed before launch."}
-        {site.earnsCommission === true && "We may earn a commission if you open a Deriv account through a link on this site."}
+        {site.earnsCommission === true &&
+          "We may earn a commission from Deriv when people open an account through our referral link and trade. That means we can earn money even when you lose. It is why every bot’s results are published, losses included, and why you can use every bot without our link."}
         {site.earnsCommission === false && "It does not. We earn nothing when you sign up or trade."}
       </p>
       <h2>Contact</h2>

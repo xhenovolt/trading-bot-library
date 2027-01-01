@@ -12,6 +12,9 @@ export default function Privacy() {
         <li>Numbers you type into the risk calculator stay in your browser.</li>
         <li>The company that hosts the site may keep standard technical logs, such as IP addresses, for security.</li>
         <li>Links to Deriv take you to its own site, which has its own privacy policy.</li>
+        {site.earnsCommission && (
+          <li>If you use our referral link, Deriv can tell that you came from this site, so that it can pay us.</li>
+        )}
       </ul>
       <p>If this changes, we will update this page first.</p>
     </div>

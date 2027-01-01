@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AccountLink from "@/components/AccountLink";
 import { DERIV_BOT_URL } from "@/lib/site";
 
 export const metadata = { title: "How to use", description: "How to load a bot file into Deriv Bot and try it on a demo account." };
@@ -8,6 +9,7 @@ export default function HowToUse() {
     <div className="wrap page">
       <h1>How to use a bot</h1>
       <p className="lead">You need a Deriv account with its demo account, and a bot file from this site.</p>
+      <AccountLink />
       <ol className="steps">
         <li><h2>Download the bot</h2><p>Open the bot’s page, read how it trades, then download its XML file.</p></li>
         <li><h2>Open Deriv Bot and choose your demo account</h2><p>Go to <a href={DERIV_BOT_URL}>Deriv Bot</a> and log in there. Check that the demo account is selected before anything else.</p></li>
