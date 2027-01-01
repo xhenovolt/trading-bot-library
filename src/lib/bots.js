@@ -1,5 +1,5 @@
 // The bot library. To publish a bot:
-//   1. put its XML file in public/bots/
+//   1. test the file from bots/ on a demo account, then copy it to public/bots/
 //   2. set `file` to the file name
 //   3. fill in `results` from a real demo run, losses included
 // A bot can only be downloaded once it has BOTH a file and results.
@@ -19,7 +19,8 @@ export const bots = [
     steps: [
       "Buy an Over 1 contract with your chosen stake.",
       "Win or lose, keep the stake the same.",
-      "Stop at your take-profit or stop-loss.",
+      "Stop at your take-profit, or after the maximum number of trades.",
+      "Stop before any trade that could go past your stop-loss.",
     ],
     file: null,
     results: null,
@@ -36,9 +37,9 @@ export const bots = [
     recoveryDigits: [5, 6, 7, 8, 9],
     steps: [
       "Buy an Over 1 contract with the starting stake.",
-      "After a loss, switch to Over 4 with a larger stake.",
-      "After a set number of recovery losses, accept the loss and go back to the starting stake.",
-      "Never go above the maximum stake. Stop at take-profit or stop-loss.",
+      "After a loss, switch to Over 4 with a stake sized to win the loss back, up to the maximum stake.",
+      "After three lost recovery bets, accept the loss and go back to the starting stake.",
+      "Stop at your take-profit, after the maximum number of trades, or before any trade that could go past your stop-loss.",
     ],
     file: null,
     results: null,
@@ -55,7 +56,8 @@ export const bots = [
     steps: [
       "Buy an Even contract with your chosen stake.",
       "Win or lose, keep the stake the same.",
-      "Stop at your take-profit or stop-loss.",
+      "Stop at your take-profit, or after the maximum number of trades.",
+      "Stop before any trade that could go past your stop-loss.",
     ],
     file: null,
     results: null,

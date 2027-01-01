@@ -14,8 +14,21 @@ Checks: `npm test`, `npm run lint`, `npm run build`.
 
 - `src/lib/site.js`: name, domain, operator, contact and commission. All placeholders for now.
 - `src/lib/bots.js`: the bots. The steps for publishing one are at the top of the file.
-- `public/bots/`: the XML files.
+- `scripts/build-bots.mjs`: the bots' trading rules. `npm run build:bots` writes the XML files to `bots/`.
+- `bots/`: bot files waiting for demo testing. Visitors cannot download these from the site.
+- `public/bots/`: tested bot files that visitors can download.
 - `src/lib/risk.js`: the risk calculator maths, tested in `tests/`.
+
+## Testing a bot on demo
+
+1. Download the file from `bots/` and import it into Deriv Bot, with the **demo account** selected.
+2. The settings are at the top, under "Run once at start". Stakes are rounded to 2 decimals, so use an account
+   in a normal currency such as USD, not crypto.
+3. Press Reset, then Run. Each press of Run is a fresh run with its own take profit and stop loss.
+4. Record the number of trades, wins, start and end balance and worst losing streak, then add them as `results`
+   in `src/lib/bots.js`.
+
+Changing the rules means editing `scripts/build-bots.mjs`, not the XML, and testing again.
 
 ## Before launch
 

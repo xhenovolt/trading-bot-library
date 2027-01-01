@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --test"
+    "test": "node --test",
+    "build:bots": "node scripts/build-bots.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
