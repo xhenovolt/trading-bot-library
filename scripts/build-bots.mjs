@@ -204,6 +204,8 @@ export function cappedRecovery({ symbol }) {
 export const files = {
   "fixed-stake-over.xml": () =>
     fixedStake({ symbol: "1HZ25V", category: "digits", tradeType: "overunder", contract: "DIGITOVER", prediction: 1 }),
+  "even-odd.xml": () =>
+    fixedStake({ symbol: "1HZ25V", category: "digits", tradeType: "evenodd", contract: "DIGITEVEN" }),
   "capped-recovery.xml": () => cappedRecovery({ symbol: "1HZ25V" }),
 };
 
