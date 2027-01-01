@@ -32,7 +32,8 @@ export default function RootLayout({ children }) {
           <div className="wrap">
             <p>
               <strong>You can lose all the money you trade with.</strong> Bots do not change that. Never trade
-              with borrowed money or money you need.
+              with borrowed money or money you need. This is not investment advice, and trading is not suitable for
+              everyone.
             </p>
             <p>{site.name} is independent. It is not run or endorsed by Deriv.</p>
             <ul className="footer-links">

@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test",
-    "build:bots": "node scripts/build-bots.mjs"
+    "build:bots": "node scripts/build-bots.mjs",
+    "publish:bot": "node scripts/publish-bot.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

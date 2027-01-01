@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { losingStreak, streakChance } from "../src/lib/risk.js";
-import { bots, isPublished } from "../src/lib/bots.js";
+import { bots, getResults } from "../src/lib/bots.js";
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
 
@@ -42,10 +42,10 @@ test("streak chance matches a full count of every outcome", () => {
   near(streakChance({ winChance: p, length: len, trades: n }), total);
 });
 
-test("bot entries are valid, and published files exist", () => {
+test("every bot has a file, and published bots can be downloaded", () => {
   assert.equal(new Set(bots.map((b) => b.slug)).size, bots.length);
   for (const bot of bots) {
-    if (bot.file) assert.ok(existsSync(new URL(`../public/bots/${bot.file}`, import.meta.url)), bot.file);
-    if (isPublished(bot)) assert.ok(bot.results.trades >= bot.results.wins);
+    assert.ok(existsSync(new URL(`../bots/${bot.slug}.xml`, import.meta.url)), bot.slug);
+    if (getResults(bot)) assert.ok(existsSync(new URL(`../public/bots/${bot.slug}.xml`, import.meta.url)), bot.slug);
   }
 });

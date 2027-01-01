@@ -37,7 +37,7 @@ export default function Home() {
 
       <section className="wrap section">
         <h2>The bots</h2>
-        <p className="intro">Three bots are planned. None can be downloaded until its demo test is finished.</p>
+        <p className="intro">A bot can only be downloaded after its demo test, with the results shown on its page.</p>
         <BotList />
       </section>
 

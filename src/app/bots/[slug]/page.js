@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DigitStrip from "@/components/DigitStrip";
-import { bots, getBot, isPublished } from "@/lib/bots";
+import { bots, getBot, getResults } from "@/lib/bots";
 
 export const dynamicParams = false;
 
@@ -17,6 +17,7 @@ export async function generateMetadata({ params }) {
 export default async function BotPage({ params }) {
   const bot = getBot((await params).slug);
   if (!bot) notFound();
+  const results = getResults(bot);
 
   return (
     <article className="wrap page">
@@ -39,14 +40,14 @@ export default async function BotPage({ params }) {
       <ol>{bot.steps.map((step) => <li key={step}>{step}</li>)}</ol>
 
       <h2>Demo results</h2>
-      {bot.results ? <Results results={bot.results} /> : <p>Not tested yet. Results will appear here after a demo run, whether they are good or bad.</p>}
+      {results ? <Results results={results} /> : <p>Not tested yet. Results will appear here after a demo run, whether they are good or bad.</p>}
 
       <h2>Download</h2>
-      {isPublished(bot) ? (
+      {results ? (
         <>
           <p>Run it on your demo account first. Past results do not tell you what will happen next.</p>
           <p className="actions">
-            <a className="button" href={`/bots/${encodeURIComponent(bot.file)}`} download>Download {bot.name}</a>
+            <a className="button" href={`/bots/${bot.slug}.xml`} download>Download {bot.name}</a>
             <Link href="/how-to-use">How to load it</Link>
           </p>
         </>
@@ -59,13 +60,12 @@ export default async function BotPage({ params }) {
 
 function Results({ results: r }) {
   const money = (n) => `${n.toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${r.currency}`;
-  const change = r.endBalance - r.startBalance;
   return (
     <dl className="facts">
-      <div><dt>Period</dt><dd>{r.from} to {r.to}</dd></div>
-      <div><dt>Trades</dt><dd>{r.trades}: {r.wins} won, {r.trades - r.wins} lost</dd></div>
+      <div><dt>Result</dt><dd>{r.profit < 0 ? "Lost" : "Made"} {money(Math.abs(r.profit))} after staking {money(r.staked)} in total</dd></div>
+      <div><dt>Trades</dt><dd>{r.trades.toLocaleString("en")}: {r.wins.toLocaleString("en")} won, {(r.trades - r.wins).toLocaleString("en")} lost</dd></div>
       <div><dt>Worst losing streak</dt><dd>{r.worstLosingStreak} in a row</dd></div>
-      <div><dt>Result</dt><dd>{change < 0 ? "Lost" : "Made"} {money(Math.abs(change))}, from {money(r.startBalance)} to {money(r.endBalance)}</dd></div>
+      <div><dt>Dates</dt><dd>{r.from} to {r.to}, on a demo account with virtual money</dd></div>
     </dl>
   );
 }
